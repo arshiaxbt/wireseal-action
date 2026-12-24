@@ -97,6 +97,7 @@ test('counts CRITICAL findings and formats comment with verification footer', ()
     filesSkipped: 1,
   });
   assert.ok(comment.includes(COMMENT_MARKER));
+  assert.ok(comment.includes("https://github.com/arshiaxbt/wireseal"));
   assert.ok(comment.includes('https://wireseal.dev/verify?receipt=rcpt_abc123'));
   assert.ok(comment.includes('Ed25519 Verified'));
   assert.ok(comment.includes('`:zdr`'));

@@ -164,7 +164,7 @@ export function formatReviewComment({
     String(reviewBody ?? '').trim(),
     '',
     '---',
-    `Reviewed at **$0.00** via **[Wireseal](${safePortal})** · ${metaParts.join(' · ')} · Receipt ${verifyLink} (${badge})`,
+    `Reviewed at **$0.00** via **[Wireseal](${safePortal})** ([GitHub](https://github.com/arshiaxbt/wireseal)) · ${metaParts.join(' · ')} · Receipt ${verifyLink} (${badge})`,
   ].join('\n');
 }
 
