@@ -1,0 +1,59 @@
+name: 'Wireseal AI PR Review'
+description: 'Zero-cost ($0.00) AI PR code review via Wireseal with RAM-only :redact scrubbing & offline Ed25519 receipts.'
+author: 'Wireseal'
+branding:
+  icon: 'shield'
+  color: 'green'
+
+inputs:
+  wireseal-api-key:
+    description: 'Your personal Wireseal API key (wsl_live_...) stored as a GitHub Actions secret.'
+    required: true
+  model:
+    description: 'Wireseal model slug or alias with optional composable modifiers.'
+    required: false
+    default: 'wireseal/never-stop:redact:compact'
+  zdr-only:
+    description: 'Enforce fail-closed Zero-Data-Retention (:zdr) routing (recommended for private repos).'
+    required: false
+    default: 'false'
+  max-diff-chars:
+    description: 'Maximum PR diff characters sent for review (lockfiles and minified assets are excluded automatically).'
+    required: false
+    default: '28000'
+  verify-receipt:
+    description: 'Persist and cryptographically verify the Ed25519 response receipt offline against Wireseal JWKS.'
+    required: false
+    default: 'true'
+  fail-on-critical:
+    description: 'Fail the workflow step when the review flags one or more CRITICAL findings.'
+    required: false
+    default: 'false'
+  focus:
+    description: 'Optional extra focus instructions (e.g. "security, SQL injection, race conditions").'
+    required: false
+    default: ''
+  api-base-url:
+    description: 'Wireseal OpenAI-compatible API base URL (override when using a self-hosted Wireseal gateway).'
+    required: false
+    default: 'https://api.wireseal.dev/v1'
+  github-token:
+    description: 'GitHub token with pull-requests: write permission for posting or updating the PR review comment.'
+    required: false
+    default: '${{ github.token }}'
+
+outputs:
+  receipt-id:
+    description: 'Wireseal Ed25519 receipt ID for this review.'
+  receipt-verified:
+    description: 'Whether offline Ed25519 signature verification against JWKS succeeded ("true" or "false").'
+  model-served:
+    description: 'Canonical model ID that served the review.'
+  upstream-provider:
+    description: 'Upstream free provider pool that executed the review.'
+  critical-count:
+    description: 'Number of CRITICAL findings reported in the review.'
+
+runs:
+  using: 'node20'
+  main: 'src/index.mjs'
