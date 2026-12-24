@@ -55,5 +55,5 @@ outputs:
     description: 'Number of CRITICAL findings reported in the review.'
 
 runs:
-  using: 'node20'
+  using: 'node24'
   main: 'src/index.mjs'

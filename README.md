@@ -2,7 +2,7 @@
 
 Automated, **`$0.00` verified Pull Request code reviews** powered by [Wireseal](https://wireseal.dev) — with **RAM-only `:redact` secret scrubbing**, optional fail-closed **`:zdr` Zero-Data-Retention**, automatic `402`/`429` multi-provider failover (`wireseal/never-stop`), and **offline Ed25519 receipt verification** built directly into the action.
 
-- **Zero runtime dependencies** (pure Node 20+ native `fetch` & `node:crypto`)
+- **Zero runtime dependencies** (pure Node 24+ native `fetch` & `node:crypto`)
 - **Idempotent comments** (updates a single review comment in-place on new commits instead of spamming)
 - **Fork-safe** (writes to GitHub Job Summary cleanly when fork PRs have read-only `GITHUB_TOKEN`)
 

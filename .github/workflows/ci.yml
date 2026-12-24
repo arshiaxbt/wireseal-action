@@ -11,14 +11,14 @@ permissions:
 
 jobs:
   test:
-    name: Unit Tests (Node 20 & 22)
+    name: Unit Tests (Node 22 & 24)
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [20, 22]
+        node-version: [22, 24]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: ${{ matrix.node-version }}
       - run: node --test tests/*.test.mjs
